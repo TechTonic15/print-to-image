@@ -64,7 +64,7 @@ namespace PrintToImage
             if (document == null || busy) return;
             busy = true;
             Save.IsEnabled = false;
-            Options.IsEnabled = false;
+            Format.IsEnabled = Dpi.IsEnabled = BaseName.IsEnabled = false;
             cancellation = new CancellationTokenSource();
             StorageFolder output = null;
             try
@@ -103,7 +103,7 @@ namespace PrintToImage
             {
                 busy = false;
                 Save.IsEnabled = document != null;
-                Options.IsEnabled = true;
+                Format.IsEnabled = Dpi.IsEnabled = BaseName.IsEnabled = true;
                 cancellation.Dispose();
                 cancellation = null;
             }
