@@ -1,0 +1,29 @@
+name: Windows build
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Check package and project structure
+        run: python tests/check_structure.py
+      - name: Test output rules
+        run: dotnet run --project tests/OutputRules.Tests.csproj --configuration Release
+      - name: Build x64 development package
+        shell: pwsh
+        run: ./scripts/Build.ps1
+      - name: Upload unsigned development build
+        uses: actions/upload-artifact@v4
+        with:
+          name: PrintToImage-x64-unsigned-development
+          path: artifacts/
+          if-no-files-found: error

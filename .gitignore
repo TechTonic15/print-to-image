@@ -1,0 +1,12 @@
+.vs/
+**/bin/
+**/obj/
+artifacts/
+TestResults/
+*.user
+*.suo
+*.pfx
+*.cer
+*.p12
+*.snk
+__pycache__/

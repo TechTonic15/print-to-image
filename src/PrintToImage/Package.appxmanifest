@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+ xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+ xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+ xmlns:printsupport="http://schemas.microsoft.com/appx/manifest/printsupport/windows10"
+ xmlns:printsupport2="http://schemas.microsoft.com/appx/manifest/printsupport/windows10/2"
+ IgnorableNamespaces="uap uap10 printsupport printsupport2">
+ <Identity Name="PrintToImage.OpenSource" Publisher="CN=PrintToImage" Version="0.1.0.0" />
+ <Properties>
+  <DisplayName>Print to Image</DisplayName><PublisherDisplayName>Print to Image contributors</PublisherDisplayName>
+  <Logo>Assets\StoreLogo.png</Logo>
+ </Properties>
+ <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.26100.0" MaxVersionTested="10.0.26100.0" /></Dependencies>
+ <Resources><Resource Language="en-US" /></Resources>
+ <Applications>
+  <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="PrintToImage.App" uap10:SupportsMultipleInstances="true">
+   <uap:VisualElements DisplayName="Print to Image" Description="Save printed pages as PNG or JPG"
+    Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png" BackgroundColor="transparent">
+    <uap:SplashScreen Image="Assets\SplashScreen.png" />
+   </uap:VisualElements>
+   <Extensions>
+    <printsupport:Extension Category="windows.printSupportJobUI" EntryPoint="PrintToImage.App" />
+    <printsupport2:Extension Category="windows.printSupportVirtualPrinterWorkflow" EntryPoint="PrintToImage.Tasks.VirtualPrinterTask">
+     <printsupport2:PrintSupportVirtualPrinter DisplayName="Print to Image" PrinterUri="printtoimage:images" PreferredInputFormat="application/oxps" PdcFile="Config\PrinterPdc.xml">
+      <printsupport2:SupportedFormats><printsupport2:SupportedFormat Type="application/pdf" MaxVersion="1.7" /></printsupport2:SupportedFormats>
+     </printsupport2:PrintSupportVirtualPrinter>
+    </printsupport2:Extension>
+   </Extensions>
+  </Application>
+ </Applications>
+</Package>
