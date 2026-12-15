@@ -6,7 +6,7 @@ $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.e
 if (!(Test-Path $vswhere)) { throw 'Install Visual Studio with Universal Windows Platform development tools and Windows SDK 10.0.26100.0.' }
 $msbuild = & $vswhere -latest -products '*' -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
 if (!$msbuild) { throw 'MSBuild was not found.' }
-$arguments = @((Join-Path $root 'src\PrintToImage\PrintToImage.csproj'), '/restore', '/m', "/p:Configuration=$Configuration", '/p:Platform=x64', '/p:GenerateAppxPackageOnBuild=true', '/p:UapAppxPackageBuildMode=SideloadOnly', '/p:AppxBundle=Never')
+$arguments = @((Join-Path $root 'src\PrintToImage\PrintToImage.csproj'), '/restore', '/m', "/p:Configuration=$Configuration", '/p:Platform=x64', '/p:UapAppxPackageBuildMode=SideloadOnly', '/p:AppxBundle=Never')
 if ($CertificateThumbprint) {
     $arguments += '/p:AppxPackageSigningEnabled=true'
     $arguments += "/p:PackageCertificateThumbprint=$CertificateThumbprint"

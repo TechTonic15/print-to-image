@@ -121,6 +121,8 @@
   </PropertyGroup>
   <PropertyGroup>
     <LangVersion>7.3</LangVersion>
+    <!-- Package only the app, not its WinRT component project. -->
+    <GenerateAppxPackageOnBuild>true</GenerateAppxPackageOnBuild>
     <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
     <AppxBundle>Never</AppxBundle>
     <AppxPackageDir>$(MSBuildThisFileDirectory)..\..\artifacts\</AppxPackageDir>
