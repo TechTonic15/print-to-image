@@ -2,10 +2,24 @@
 
 A small, offline Windows virtual printer that saves printed pages as PNG or JPG.
 
-**Status: 0.1.0 development alpha — Windows build passing; installation and real printing still require testing.**
-The x64 UWP app compiles and packages successfully on GitHub's Windows runner with zero build warnings or errors. All 30 structural checks and 11 output-rule checks pass.
+**Status: 0.1.1 development alpha — printer registration fix; real printing still requires testing.**
+Version 0.1.0 registered the app but failed to create the printer queue on a user's Windows build 26300.10251. Version 0.1.1 uses a compiled printer-name resource and includes the print-support extension. CI checks the compiled package resources as well as the source and output rules. See [validation status](docs/VALIDATION.md).
 
-[View the verified Windows build and download its unsigned development artifact](https://github.com/TechTonic15/print-to-image/actions/runs/49546637079). Open **Artifacts → PrintToImage-x64-unsigned-development** (GitHub sign-in may be required). The artifact is about 62 MiB and is not a signed, ready-to-install release. See the signing instructions below.
+[Download the latest successful Windows build](https://github.com/TechTonic15/print-to-image/actions/workflows/build.yml). Open its **Artifacts → PrintToImage-x64-unsigned-development** (GitHub sign-in may be required).
+
+### Install for testing without a certificate
+
+1. Download the **0.1.1 or newer** artifact and extract the ZIP into a new folder.
+2. Enable **Developer Mode** in Windows Settings.
+3. Open PowerShell in the extracted folder containing `Install-Dev.ps1` and run:
+
+   ```powershell
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-Dev.ps1
+   ```
+
+4. Wait for **Printer queue verified**, then reopen your printing application and select **Print to Image**.
+
+The execution-policy override applies only to this PowerShell process. The script installs required Microsoft runtime packages, replaces an existing development registration of this app, and checks the actual printer queue. Replacing the old app resets its format/DPI preferences; exported images are unaffected. Keep the app folder it creates under `%LOCALAPPDATA%`. If it reports that the queue is missing, installation has **not** been verified. Do not double-click the unsigned MSIX in App Installer.
 
 ## How it works
 

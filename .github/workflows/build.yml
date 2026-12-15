@@ -21,6 +21,17 @@ jobs:
       - name: Build x64 development package
         shell: pwsh
         run: ./scripts/Build.ps1
+      - name: Verify packaged printer resources
+        shell: pwsh
+        run: ./scripts/Verify-Package.ps1
+      - name: Check and include development installer
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/scripts/Install-Dev.ps1", [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count) { throw ($errors | Out-String) }
+          Copy-Item ./scripts/Install-Dev.ps1 ./artifacts/Install-Dev.ps1
       - name: Upload unsigned development build
         uses: actions/upload-artifact@v4
         with:

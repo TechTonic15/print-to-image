@@ -134,6 +134,7 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="VirtualPrinterTask.cs" />
+    <Compile Include="PrintSupportTask.cs" />
     <Compile Include="..\Shared\JobFiles.cs">
       <Link>Shared\JobFiles.cs</Link>
     </Compile>

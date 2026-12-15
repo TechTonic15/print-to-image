@@ -6,7 +6,7 @@
  xmlns:printsupport="http://schemas.microsoft.com/appx/manifest/printsupport/windows10"
  xmlns:printsupport2="http://schemas.microsoft.com/appx/manifest/printsupport/windows10/2"
  IgnorableNamespaces="mp uap uap10 printsupport printsupport2">
- <Identity Name="PrintToImage.OpenSource" Publisher="CN=PrintToImage" Version="0.1.0.0" />
+ <Identity Name="PrintToImage.OpenSource" Publisher="CN=PrintToImage" Version="0.1.1.0" />
  <mp:PhoneIdentity PhoneProductId="b5798334-6237-47e6-8c13-fa3569363ed0" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
  <Properties>
   <DisplayName>Print to Image</DisplayName><PublisherDisplayName>Print to Image contributors</PublisherDisplayName>
@@ -21,9 +21,10 @@
     <uap:SplashScreen Image="Assets\SplashScreen.png" />
    </uap:VisualElements>
    <Extensions>
+    <printsupport:Extension Category="windows.printSupportExtension" EntryPoint="PrintToImage.Tasks.PrintSupportTask" />
     <printsupport:Extension Category="windows.printSupportJobUI" EntryPoint="PrintToImage.App" />
     <printsupport2:Extension Category="windows.printSupportVirtualPrinterWorkflow" EntryPoint="PrintToImage.Tasks.VirtualPrinterTask">
-     <printsupport2:PrintSupportVirtualPrinter DisplayName="Print to Image" PrinterUri="printtoimage:images" PreferredInputFormat="application/oxps" PdcFile="Config\PrinterPdc.xml">
+     <printsupport2:PrintSupportVirtualPrinter DisplayName="ms-resource:PrinterDisplayName" PrinterUri="printtoimage:images" PreferredInputFormat="application/oxps" PdcFile="Config\PrinterPdc.xml">
       <printsupport2:SupportedFormats><printsupport2:SupportedFormat Type="application/pdf" MaxVersion="1.7" /></printsupport2:SupportedFormats>
      </printsupport2:PrintSupportVirtualPrinter>
     </printsupport2:Extension>

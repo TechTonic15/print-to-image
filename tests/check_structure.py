@@ -14,7 +14,7 @@ def check(value, message):
 
 for project in ROOT.glob('src/**/*.csproj'):
     tree = ET.parse(project)
-    for tag in ('Compile', 'Content', 'ApplicationDefinition', 'Page', 'AppxManifest', 'ProjectReference'):
+    for tag in ('Compile', 'Content', 'PRIResource', 'ApplicationDefinition', 'Page', 'AppxManifest', 'ProjectReference'):
         for node in tree.findall('.//m:' + tag, MS):
             path = node.attrib['Include'].replace('\\', '/')
             check(bool(list(project.parent.glob(path))) if '*' in path else (project.parent / path).is_file(), f'Missing {path} from {project}')
@@ -29,6 +29,13 @@ ns = {'f': 'http://schemas.microsoft.com/appx/manifest/foundation/windows10',
       'p': 'http://schemas.microsoft.com/appx/manifest/printsupport/windows10/2'}
 printers = manifest.findall('.//p:PrintSupportVirtualPrinter', ns)
 check(len(printers) == 1, 'Exactly one virtual printer required')
+check(printers[0].get('DisplayName') == 'ms-resource:PrinterDisplayName', 'Printer names must resolve through PRI, not literal text')
+resource = ET.parse(ROOT / 'src/PrintToImage/Strings/en-US/Resources.resw')
+check(resource.find("data[@name='PrinterDisplayName']/value").text == 'Print to Image', 'Printer display resource missing')
+project = ET.parse(ROOT / 'src/PrintToImage/PrintToImage.csproj')
+check(any(n.get('Include') == 'Strings\\en-US\\Resources.resw' for n in project.findall('.//m:PRIResource', MS)), 'Resource must be compiled into PRI')
+extensions = manifest.findall('.//{http://schemas.microsoft.com/appx/manifest/printsupport/windows10}Extension')
+check(any(n.get('Category') == 'windows.printSupportExtension' and n.get('EntryPoint') == 'PrintToImage.Tasks.PrintSupportTask' for n in extensions), 'Printer support task must be registered')
 check(printers[0].get('PreferredInputFormat') == 'application/oxps', 'Windows supports OXPS or PS preferred input')
 check(printers[0].get('OutputFileTypes') is None, 'App owns folder selection')
 check((ROOT / 'src/PrintToImage' / printers[0].get('PdcFile').replace('\\', '/')).exists(), 'PDC must be packaged')
