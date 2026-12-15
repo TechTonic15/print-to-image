@@ -2,8 +2,10 @@
 
 A small, offline Windows virtual printer that saves printed pages as PNG or JPG.
 
-**Status: 0.1.0 development alpha — source implementation, not a tested Windows release.**
-The package structure was checked on Linux. A Windows build, deployment and the manual print tests below are required before distributing an installer. There is no prebuilt executable in this source archive.
+**Status: 0.1.0 development alpha — Windows build passing; installation and real printing still require testing.**
+The x64 UWP app compiles and packages successfully on GitHub's Windows runner with zero build warnings or errors. All 30 structural checks and 11 output-rule checks pass.
+
+[View the verified Windows build and download its unsigned development artifact](https://github.com/TechTonic15/print-to-image/actions/runs/49546637079). Open **Artifacts → PrintToImage-x64-unsigned-development** (GitHub sign-in may be required). The artifact is about 62 MiB and is not a signed, ready-to-install release. See the signing instructions below.
 
 ## How it works
 
@@ -61,20 +63,14 @@ The script creates a non-exportable private signing key in your current-user cer
 
 For public distribution, use an appropriate trusted signing identity or the Microsoft Store. Change the manifest Publisher to match that identity. Do not publish private keys, test certificates or development builds as a stable release. A Release build is requested with `-Configuration Release` and also requires the UWP .NET Native toolchain.
 
-## Publish the source on GitHub
-
-Create a repository named `print-to-image` without an initial README, then run:
+## Get the source
 
 ```powershell
-git init
-git add .
-git commit -m "Add Print to Image development alpha"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/print-to-image.git
-git push -u origin main
+git clone https://github.com/TechTonic15/print-to-image.git
+cd print-to-image
 ```
 
-Wait for the Windows workflow and fix any reported build errors. Run the complete manual test checklist before tagging a release. The workflow only uploads development artifacts; it does not publish a GitHub release automatically.
+Open `PrintToImage.sln` and follow the developer build instructions above. Contributions can be submitted through a fork and pull request. Run the complete manual test checklist before tagging a release. The workflow uploads development artifacts; it does not publish a GitHub release automatically.
 
 ## Architecture
 
