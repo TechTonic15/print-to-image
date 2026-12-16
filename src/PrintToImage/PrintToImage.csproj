@@ -147,6 +147,7 @@
     <AppxManifest Include="Package.appxmanifest" />
     <Content Include="Assets\*.png" />
     <Content Include="Config\PrinterPdc.xml" />
+    <Content Include="Properties\Default.rd.xml" />
     <PRIResource Include="Strings\en-US\Resources.resw" />
     <ProjectReference Include="..\PrintToImage.Tasks\PrintToImage.Tasks.csproj">
       <Project>{11B5BF70-62B0-4A6E-9328-D4087AC12D7D}</Project>
