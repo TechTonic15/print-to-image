@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param()
 $ErrorActionPreference = 'Stop'
-$cert = New-SelfSignedCertificate -Type Custom -Subject 'CN=PrintToImage' -FriendlyName 'Print to Image development only' -KeyUsage DigitalSignature -KeyExportPolicy NonExportable -CertStoreLocation 'Cert:\CurrentUser\My' -HashAlgorithm SHA256 -KeyLength 2048 -NotAfter (Get-Date).AddYears(1) -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
+$cert = New-SelfSignedCertificate -Type Custom -Subject 'CN=4A6F6BE0-FD05-4CB2-B843-88F016D8C12F' -FriendlyName 'Print 2 Image development only' -KeyUsage DigitalSignature -KeyExportPolicy NonExportable -CertStoreLocation 'Cert:\CurrentUser\My' -HashAlgorithm SHA256 -KeyLength 2048 -NotAfter (Get-Date).AddYears(1) -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
 $root = Split-Path $PSScriptRoot -Parent
 $out = Join-Path $root 'artifacts'
 New-Item $out -ItemType Directory -Force | Out-Null

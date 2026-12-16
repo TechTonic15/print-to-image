@@ -4,7 +4,7 @@ Record Windows version/build, source-app version, package commit and architectur
 
 ## Installation and queue
 
-- Build Debug/x64, deploy, and verify one `Print to Image` queue appears.
+- Build Debug/x64, deploy, and verify one `Print 2 Image` queue appears.
 - Open from Start; verify instructions and no enabled Save button before a job.
 - Uninstall; verify the queue is removed. Reinstall and check there are no duplicate queues.
 - Try installation on an older Windows build; it should be rejected by the manifest minimum version.

@@ -1,37 +1,39 @@
-# Print to Image
+# Print 2 Image
 
 A small, offline Windows virtual printer that saves printed pages as PNG or JPG.
 
-**Status: 0.1.2 development alpha — printer registration fix; real printing still requires testing.**
-Version 0.1.0 registered the app but failed to create the printer queue on a user's Windows build 26300.10251. Version 0.1.2 uses a compiled printer-name resource and includes the print-support extension. CI checks the compiled package resources as well as the source and output rules. See [validation status](docs/VALIDATION.md).
+**Status: 0.1.3 development alpha — printer registration fix; real printing still requires testing.**
+Version 0.1.0 registered the app but failed to create the printer queue on a user's Windows build 26300.10251. Version 0.1.3 uses a compiled printer-name resource and includes the print-support extension. CI checks the compiled package resources as well as the source and output rules. See [validation status](docs/VALIDATION.md).
 
-[Download the latest successful Windows build](https://github.com/TechTonic15/print-to-image/actions/workflows/build.yml). Open its **Artifacts → PrintToImage-v<version>-x64-build<run>.<attempt>-unsigned-development** (GitHub sign-in may be required).
+[Download the latest successful Windows build](https://github.com/TechTonic15/print-to-image/actions/workflows/build.yml). Open its **Artifacts → Print2Image-v<version>-x64-build<run>.<attempt>-unsigned-development** (GitHub sign-in may be required).
 
-Downloads include the full Windows package version and unique workflow run/attempt in their filenames, for example `PrintToImage-v0.1.2.0-x64-build7.1-unsigned-development.zip`. The installer is also versioned. A `BUILD-INFO-v<version>.txt` inside each download records its source commit. The manifest supplies the version automatically; application changes must increment it before distributing another version.
+Downloads include the full Windows package version and unique workflow run/attempt in their filenames, for example `Print2Image-v0.1.3.0-x64-build7.1-unsigned-development.zip`. The installer is also versioned. A `BUILD-INFO-v<version>.txt` inside each download records its source commit. The manifest supplies the version automatically; application changes must increment it before distributing another version.
 
 ### Install for testing without a certificate
 
-1. Download the **0.1.2 or newer** artifact and extract the ZIP into a new folder.
+1. Download the **0.1.3 or newer** artifact and extract the ZIP into a new folder.
 2. Enable **Developer Mode** in Windows Settings.
-3. Open PowerShell in the extracted folder containing `Install-PrintToImage-v0.1.2.0.ps1` and run:
+3. Open PowerShell in the extracted folder containing `Install-Print2Image-v0.1.3.0.ps1` and run:
 
    ```powershell
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-PrintToImage-v0.1.2.0.ps1
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-Print2Image-v0.1.3.0.ps1
    ```
 
-4. Wait for **Printer queue verified**, then reopen your printing application and select **Print to Image**.
+4. Wait for **Printer queue verified**, then reopen your printing application and select **Print 2 Image**.
 
 The execution-policy override applies only to this PowerShell process. The script installs required Microsoft runtime packages, replaces an existing development registration of this app, and checks the actual printer queue. Replacing the old app resets its format/DPI preferences; exported images are unaffected. Keep the app folder it creates under `%LOCALAPPDATA%`. If it reports that the queue is missing, installation has **not** been verified. Do not double-click the unsigned MSIX in App Installer.
 
 ## Microsoft Store package
 
-Version 0.1.2 adds the selected Print + Picture app icon. For Store submission, use the **Store upload package** workflow and provide the three exact Product identity values from Partner Center. See [Store preparation](docs/STORE-RELEASE.md). The Release-validation artifact is a compilation check and is not associated with your Store listing.
+The app is associated with **Techtonic.Print2Image**, publisher **Techtonic**, Store ID **9PPM7JD298WG**. Download the successful **Print 2 Image Store package** workflow artifact and upload the contained .appxupload/.msixupload file to Partner Center. See [Store submission instructions](docs/STORE-RELEASE.md).
+
+Version 0.1.3.0 renames the app and printer to Print 2 Image and retains the selected printer/photo icon. This Store identity is separate from the older PrintToImage.OpenSource development app.
 
 ## How it works
 
 1. Install the app package once.
 2. In Word, Excel, your browser or another printable application, press **Ctrl+P**.
-3. Select **Print to Image** and print.
+3. Select **Print 2 Image** and print.
 4. Choose **PNG or JPG**, **150 / 300 / 600 DPI**, and a file name.
 5. Click **Choose folder and save**.
 
@@ -56,7 +58,7 @@ Install Visual Studio 2022 with **Universal Windows Platform development**, C# U
 1. Enable Windows Developer Mode.
 2. Open `PrintToImage.sln` in Visual Studio.
 3. Select **Debug / x64**, restore NuGet packages, then deploy the **PrintToImage** project to Local Machine.
-4. Confirm **Print to Image** appears in Windows Settings → Bluetooth & devices → Printers & scanners.
+4. Confirm **Print 2 Image** appears in Windows Settings → Bluetooth & devices → Printers & scanners.
 5. Print one page from Notepad, then follow [the Windows test checklist](docs/WINDOWS-TESTS.md).
 
 The Start-menu app shows usage instructions; it is not a standalone PDF converter.
