@@ -13,6 +13,6 @@ Before distributing the next version:
 - Run the Windows workflow and verify compilation, tests, package-resource checks and versioned artifact upload.
 - Confirm this deprecation warning no longer appears; record the tested versions here.
 
-Status: pending. No action upgrades are included in this documentation update.
+Status: action references updated in v0.1.2.0 to checkout@v6, setup-dotnet@v5 and upload-artifact@v6, each declaring Node.js 24. Check the corresponding Windows workflow result for validation.
 
 Reference supplied with the warning: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

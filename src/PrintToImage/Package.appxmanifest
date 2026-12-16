@@ -6,7 +6,7 @@
  xmlns:printsupport="http://schemas.microsoft.com/appx/manifest/printsupport/windows10"
  xmlns:printsupport2="http://schemas.microsoft.com/appx/manifest/printsupport/windows10/2"
  IgnorableNamespaces="mp uap uap10 printsupport printsupport2">
- <Identity Name="PrintToImage.OpenSource" Publisher="CN=PrintToImage" Version="0.1.1.0" />
+ <Identity Name="PrintToImage.OpenSource" Publisher="CN=PrintToImage" Version="0.1.2.0" />
  <mp:PhoneIdentity PhoneProductId="b5798334-6237-47e6-8c13-fa3569363ed0" PhonePublisherId="00000000-0000-0000-0000-000000000000" />
  <Properties>
   <DisplayName>Print to Image</DisplayName><PublisherDisplayName>Print to Image contributors</PublisherDisplayName>

@@ -10,7 +10,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Read package version
         id: package
         shell: pwsh
@@ -19,7 +19,7 @@ jobs:
           $version = $manifest.Package.Identity.Version
           "version=$version" >> $env:GITHUB_OUTPUT
           "artifact=PrintToImage-v$version-x64-build${{ github.run_number }}.${{ github.run_attempt }}-unsigned-development" >> $env:GITHUB_OUTPUT
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: '8.0.x'
       - name: Check package and project structure
@@ -61,8 +61,28 @@ jobs:
             "Successful installation must report: Printer queue verified."
           ) >> $env:GITHUB_STEP_SUMMARY
       - name: Upload unsigned development build
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: ${{ steps.package.outputs.artifact }}
+          path: artifacts/
+          if-no-files-found: error
+
+  release-check:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build Release configuration
+        shell: pwsh
+        run: ./scripts/Build.ps1 -Configuration Release
+      - name: Verify Release package
+        shell: pwsh
+        run: |
+          ./scripts/Verify-Package.ps1
+          [xml]$manifest = Get-Content ./src/PrintToImage/Package.appxmanifest -Raw
+          "PACKAGE_VERSION=$($manifest.Package.Identity.Version)" >> $env:GITHUB_ENV
+      - uses: actions/upload-artifact@v6
+        with:
+          name: PrintToImage-v${{ env.PACKAGE_VERSION }}-x64-Release-validation-build${{ github.run_number }}.${{ github.run_attempt }}
           path: artifacts/
           if-no-files-found: error
