@@ -1,0 +1,26 @@
+name: Preserve test builds
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/archive-test-builds.yml'
+      - 'scripts/archive_test_builds.py'
+      - 'docs/test-builds.json'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: archive-test-builds
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Preserve versioned ZIP files and source tags
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 scripts/archive_test_builds.py

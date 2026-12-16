@@ -1,0 +1,76 @@
+[
+  {
+    "version": "0.1.0.0",
+    "build": "5.1",
+    "ids": [
+      16882068318
+    ],
+    "note": "Historical baseline. App registration succeeded, but the printer queue was reported missing. Retained for regression testing. This archive predates the certificate-free installer script.",
+    "tag": "v0.1.0.0-test",
+    "commit": "7c36d0cea6d717a2cdee984e631707a7a9d8d556",
+    "assets": [
+      {
+        "id": 16882068318,
+        "name": "PrintToImage-v0.1.0.0-x64-build5.1-unsigned-development.zip"
+      }
+    ]
+  },
+  {
+    "version": "0.1.1.0",
+    "build": "7.1",
+    "ids": [
+      16976676819
+    ],
+    "note": "Printer-name resource and print-support extension fixes. Includes Install-PrintToImage-v0.1.1.0.ps1.",
+    "tag": "v0.1.1.0-test",
+    "commit": "dee21dc2f323f381b7072c9441e38eb96ae86158",
+    "assets": [
+      {
+        "id": 16976676819,
+        "name": "PrintToImage-v0.1.1.0-x64-build7.1-unsigned-development.zip"
+      }
+    ]
+  },
+  {
+    "version": "0.1.2.0",
+    "build": "9.1",
+    "ids": [
+      16980820496,
+      16979692323
+    ],
+    "note": "Selected printer/photo icon and Node.js 24 build actions. Includes development and Release-validation archives.",
+    "tag": "v0.1.2.0-test",
+    "commit": "34525c82b3e6f00adde0ce1ca700e8e38df587de",
+    "assets": [
+      {
+        "id": 16980820496,
+        "name": "PrintToImage-v0.1.2.0-x64-build9.1-unsigned-development.zip"
+      },
+      {
+        "id": 16979692323,
+        "name": "PrintToImage-v0.1.2.0-x64-Release-validation-build9.1.zip"
+      }
+    ]
+  },
+  {
+    "version": "0.1.3.0",
+    "build": "10.1",
+    "ids": [
+      17003437065,
+      17002692765
+    ],
+    "note": "Renamed Print 2 Image with Techtonic.Print2Image identity. This identity is separate from earlier development installations. Includes Install-Print2Image-v0.1.3.0.ps1 in the development archive.",
+    "tag": "v0.1.3.0-test",
+    "commit": "0d11ea917febc9a285df670c9181ca843b2ab0af",
+    "assets": [
+      {
+        "id": 17003437065,
+        "name": "Print2Image-v0.1.3.0-x64-build10.1-unsigned-development.zip"
+      },
+      {
+        "id": 17002692765,
+        "name": "Print2Image-v0.1.3.0-x64-Release-validation-build10.1.zip"
+      }
+    ]
+  }
+]
