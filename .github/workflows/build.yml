@@ -11,6 +11,14 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Read package version
+        id: package
+        shell: pwsh
+        run: |
+          [xml]$manifest = Get-Content ./src/PrintToImage/Package.appxmanifest -Raw
+          $version = $manifest.Package.Identity.Version
+          "version=$version" >> $env:GITHUB_OUTPUT
+          "artifact=PrintToImage-v$version-x64-build${{ github.run_number }}.${{ github.run_attempt }}-unsigned-development" >> $env:GITHUB_OUTPUT
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
@@ -31,10 +39,30 @@ jobs:
           $errors = $null
           [System.Management.Automation.Language.Parser]::ParseFile("$PWD/scripts/Install-Dev.ps1", [ref]$tokens, [ref]$errors) | Out-Null
           if ($errors.Count) { throw ($errors | Out-String) }
-          Copy-Item ./scripts/Install-Dev.ps1 ./artifacts/Install-Dev.ps1
+          $version = '${{ steps.package.outputs.version }}'
+          $installer = "Install-PrintToImage-v$version.ps1"
+          Copy-Item ./scripts/Install-Dev.ps1 "./artifacts/$installer"
+          @(
+            "Print to Image v$version"
+            "Build: ${{ github.run_number }}.${{ github.run_attempt }}"
+            "Commit: ${{ github.sha }}"
+            "Package: x64 unsigned development"
+            "Installer: $installer"
+          ) | Set-Content "./artifacts/BUILD-INFO-v$version.txt"
+          @(
+            "## Print to Image v$version"
+            ""
+            "Download: **${{ steps.package.outputs.artifact }}.zip**"
+            ""
+            "Extract the ZIP, enable Developer Mode, and run:"
+            ""
+            'powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\' + $installer
+            ""
+            "Successful installation must report: Printer queue verified."
+          ) >> $env:GITHUB_STEP_SUMMARY
       - name: Upload unsigned development build
         uses: actions/upload-artifact@v4
         with:
-          name: PrintToImage-x64-unsigned-development
+          name: ${{ steps.package.outputs.artifact }}
           path: artifacts/
           if-no-files-found: error

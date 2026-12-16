@@ -5,16 +5,18 @@ A small, offline Windows virtual printer that saves printed pages as PNG or JPG.
 **Status: 0.1.1 development alpha — printer registration fix; real printing still requires testing.**
 Version 0.1.0 registered the app but failed to create the printer queue on a user's Windows build 26300.10251. Version 0.1.1 uses a compiled printer-name resource and includes the print-support extension. CI checks the compiled package resources as well as the source and output rules. See [validation status](docs/VALIDATION.md).
 
-[Download the latest successful Windows build](https://github.com/TechTonic15/print-to-image/actions/workflows/build.yml). Open its **Artifacts → PrintToImage-x64-unsigned-development** (GitHub sign-in may be required).
+[Download the latest successful Windows build](https://github.com/TechTonic15/print-to-image/actions/workflows/build.yml). Open its **Artifacts → PrintToImage-v<version>-x64-build<run>.<attempt>-unsigned-development** (GitHub sign-in may be required).
+
+Downloads include the full Windows package version and unique workflow run/attempt in their filenames, for example `PrintToImage-v0.1.1.0-x64-build7.1-unsigned-development.zip`. The installer is also versioned. A `BUILD-INFO-v<version>.txt` inside each download records its source commit. The manifest supplies the version automatically; application changes must increment it before distributing another version.
 
 ### Install for testing without a certificate
 
 1. Download the **0.1.1 or newer** artifact and extract the ZIP into a new folder.
 2. Enable **Developer Mode** in Windows Settings.
-3. Open PowerShell in the extracted folder containing `Install-Dev.ps1` and run:
+3. Open PowerShell in the extracted folder containing `Install-PrintToImage-v0.1.1.0.ps1` and run:
 
    ```powershell
-   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-Dev.ps1
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-PrintToImage-v0.1.1.0.ps1
    ```
 
 4. Wait for **Printer queue verified**, then reopen your printing application and select **Print to Image**.
